@@ -1,0 +1,135 @@
+/* ===== Colores y base ===== */
+:root {
+  --fondo: #1d1240;
+  --rosa: #ff5fa2;
+  --amarillo: #ffd23f;
+  --turquesa: #3ee6c4;
+  --lila: #a98bff;
+  --crema: #fff8ef;
+  --tinta: #2b1a55;
+  --pixel: "Press Start 2P", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  background: radial-gradient(circle at 50% 0, #45247a, var(--fondo) 60%) fixed var(--fondo);
+  color: var(--crema);
+  overflow-x: hidden;
+}
+[hidden] { display: none !important; }
+
+/* Lienzos a pantalla completa que no bloquean clics */
+#particulas, #confeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#particulas { z-index: 0; }
+#confeti { z-index: 50; }
+main, footer { position: relative; z-index: 1; }
+
+section { max-width: 1000px; margin: 0 auto; padding: 56px 16px; text-align: center; }
+h2 { font-family: var(--pixel); font-size: clamp(.95rem, 3.6vw, 1.5rem); line-height: 1.6; color: var(--amarillo); text-shadow: 3px 3px 0 var(--rosa); }
+.sub { margin: 8px 0 28px; font-size: 1.1rem; opacity: .85; }
+
+/* ===== 1. Tarjeta principal ===== */
+.hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 32px 16px; }
+.tarjeta {
+  max-width: 720px; text-align: center; color: var(--tinta); background: var(--crema);
+  padding: 36px 24px; border-radius: 24px; border: 5px solid var(--tinta);
+  box-shadow: 0 0 0 5px var(--turquesa), 12px 14px 0 5px var(--rosa);
+  animation: entrar .9s cubic-bezier(.2,1.5,.4,1) both;
+}
+.nivel { font-family: var(--pixel); font-size: .8rem; color: #c92c72; }
+.corazones { font-size: 2rem; color: var(--rosa); margin: 8px 0; }
+.corazones span { display: inline-block; margin: 0 4px; animation: latir 1.2s infinite; }
+.corazones span:nth-child(2) { animation-delay: .15s; }
+.corazones span:nth-child(3) { animation-delay: .3s; }
+h1 { font-size: clamp(1.3rem, 4.2vw, 2rem); font-weight: 700; line-height: 1.4; }
+h1 strong { display: block; margin-top: 16px; font-size: 1.35em; line-height: 1.2; color: #7b3fe4; }
+.boton {
+  font-family: var(--pixel); font-size: .75rem; cursor: pointer; margin-top: 24px; padding: 16px 20px;
+  color: var(--tinta); background: var(--amarillo); border: 4px solid var(--tinta); border-radius: 12px; box-shadow: 0 6px 0 var(--tinta);
+}
+.boton:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--tinta); }
+.boton.secundario { background: var(--turquesa); }
+.bajar { color: var(--turquesa); font-family: var(--pixel); font-size: .65rem; text-decoration: none; animation: flotar 1.8s ease-in-out infinite; }
+
+/* ===== 2. Galería tipo polaroid ===== */
+.galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.foto {
+  position: relative; cursor: zoom-in; background: var(--crema); border: 0; border-radius: 10px;
+  padding: 10px 10px 46px; rotate: -2deg; box-shadow: 0 10px 24px #0006;
+  transition: rotate .3s, translate .3s, box-shadow .3s;
+}
+.foto:nth-child(even) { rotate: 2deg; }
+.foto img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; }
+/* El pie de foto se toma del atributo data-pie */
+.foto::after { content: attr(data-pie); position: absolute; left: 0; right: 0; bottom: 10px; color: var(--tinta); font: 700 1rem "Baloo 2", sans-serif; }
+.foto:hover, .foto:focus-visible { rotate: 0deg; translate: 0 -8px; z-index: 2; box-shadow: 0 0 0 4px var(--turquesa), 0 18px 34px #0008; }
+/* Encuadre: ajusta si una foto se corta donde no quieres */
+.foto:nth-child(2) img { object-position: 70% center; }
+.foto:nth-child(3) img { object-position: 40% center; }
+
+/* Vista ampliada */
+#visor { margin: auto; width: 100%; height: 100%; max-width: 100%; max-height: 100%; border: 0; background: #0f0824f2; color: var(--crema); }
+#visor[open] { display: flex; align-items: center; justify-content: center; }
+#visor figure { text-align: center; }
+#visor img { display: block; margin: auto; max-width: 92vw; max-height: 80vh; max-height: 80dvh; border-radius: 10px; }
+figcaption { margin-top: 10px; font-size: 1.2rem; }
+.cerrar, .nav { position: absolute; z-index: 2; width: 48px; height: 48px; font-size: 1.6rem; cursor: pointer; border: 0; border-radius: 50%; background: var(--rosa); color: var(--tinta); }
+.cerrar { top: 14px; right: 14px; }
+.nav { top: 50%; translate: 0 -50%; }
+.ant { left: 10px; }
+.sig { right: 10px; }
+
+/* ===== 3. Pastel ===== */
+.torta { display: flex; flex-direction: column; align-items: center; width: min(300px, 90%); margin: 0 auto; background: none; border: 0; cursor: pointer; }
+.velas { display: flex; gap: 24px; height: 90px; align-items: flex-end; }
+.vela { position: relative; width: 12px; height: 54px; border-radius: 4px; background: repeating-linear-gradient(45deg, var(--turquesa) 0 6px, #fff 6px 12px); }
+.vela i { /* llama */
+  position: absolute; bottom: 100%; left: -3px; width: 18px; height: 28px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 70%, #fff 15%, var(--amarillo) 40%, #ff7a2f 80%);
+  box-shadow: 0 0 22px 6px #ffb02e99; animation: llama .35s infinite alternate;
+}
+/* Vela apagada: se va la llama y sube el humo */
+.vela.apagada i { width: 10px; height: 10px; left: 1px; background: #ddd; box-shadow: none; border-radius: 50%; animation: humo 1.2s forwards; }
+.piso { display: block; position: relative; height: 72px; border-radius: 16px 16px 6px 6px; }
+/* Glaseado que escurre */
+.piso::before { content: ""; position: absolute; inset: 0 0 auto; height: 30px; border-radius: 16px 16px 0 0;
+  background: radial-gradient(circle at 12px 18px, var(--crema) 11px, transparent 12px) 0 0 / 30px 30px, linear-gradient(var(--crema) 18px, transparent 18px); }
+.piso-1 { width: 70%; background: var(--rosa); }
+.piso-2 { width: 100%; height: 90px; background: var(--lila); }
+.cara { position: absolute; left: 0; right: 0; bottom: 14px; color: var(--tinta); font-size: 1.5rem; font-weight: 800; }
+.plato { width: 112%; height: 16px; border-radius: 50%; background: var(--turquesa); }
+
+/* ===== Buzón ===== */
+.buzon { max-width: 600px; margin: 70px auto 0; }
+form { display: flex; flex-direction: column; text-align: left; gap: 6px; margin-top: 24px; padding: 20px; background: var(--crema); color: var(--tinta); border-radius: 18px; box-shadow: 8px 8px 0 var(--lila); }
+label { font-weight: 700; }
+input, textarea { font: 500 1rem "Baloo 2", sans-serif; padding: 10px 12px; border: 3px solid var(--lila); border-radius: 10px; resize: vertical; color: var(--tinta); background: #fff; }
+:focus-visible { outline: 3px solid var(--turquesa); outline-offset: 3px; }
+form .boton { margin-top: 12px; }
+#lista-deseos { list-style: none; display: grid; gap: 14px; margin: 28px 0; text-align: left; }
+#lista-deseos li { position: relative; padding: 14px 48px 14px 16px; border-radius: 14px; color: var(--tinta); background: var(--amarillo); overflow-wrap: anywhere; white-space: pre-wrap; animation: entrar .5s both; }
+#lista-deseos li:nth-child(3n+2) { background: var(--turquesa); }
+#lista-deseos li:nth-child(3n) { background: #ffb3d1; }
+#lista-deseos small { display: block; font-weight: 800; }
+.borrar { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #fff9; color: var(--tinta); cursor: pointer; }
+footer { text-align: center; padding: 30px 16px; opacity: .8; }
+
+/* ===== Animaciones ===== */
+@keyframes entrar { from { opacity: 0; transform: scale(.7) translateY(30px); } }
+@keyframes latir { 50% { transform: scale(1.3); } }
+@keyframes flotar { 50% { transform: translateY(8px); } }
+@keyframes llama { to { transform: scale(1.12, .9) rotate(4deg); } }
+@keyframes humo { to { transform: translateY(-40px) scale(2.5); opacity: 0; } }
+
+/* ===== Celular y tablet ===== */
+@media (max-width: 700px) {
+  .galeria { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .foto { padding: 6px 6px 40px; }
+  .foto::after { font-size: .85rem; }
+  .nav { top: auto; bottom: 14px; translate: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

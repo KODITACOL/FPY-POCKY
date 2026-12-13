@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>¡Feliz cumple, Pocky!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Lienzos: partículas de fondo y confeti -->
+  <canvas id="particulas" aria-hidden="true"></canvas>
+  <canvas id="confeti" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- 1. MENSAJE PRINCIPAL -->
+    <header class="hero">
+      <div class="tarjeta">
+        <p class="nivel">★ NIVEL UP ★</p>
+        <div class="corazones" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div>
+        <h1>Perdón lo poco, pero te quería dar un detalle. Re friki, pero detalle. Sigue siendo feliz y nunca te olvides de sonreír, ni de tus amigos. <strong>¡Feliz cumple, Pocky Patricia!</strong></h1>
+        <button id="btn-fiesta" class="boton" type="button">▶ Presiona start</button>
+      </div>
+      <a class="bajar" href="#recuerdos">ver recuerdos ▼</a>
+    </header>
+
+    <!-- 2. GALERÍA
+         Para cambiar una foto: reemplaza el archivo en img/ (mismo nombre)
+         o cambia el src. El pie de foto sale de data-pie.
+         Para agregar otra: copia un bloque <button class="foto">. -->
+    <section id="recuerdos">
+      <h2>Inventario de recuerdos</h2>
+      <p class="sub">Toca una foto para verla en grande</p>
+      <div class="galeria">
+        <button class="foto" type="button" data-pie="Conductora designada"><img src="img/foto1.jpg" alt="Sonriendo en un carrito de juguete" loading="lazy"></button>
+        <button class="foto" type="button" data-pie="Modo: esperando"><img src="img/foto2.jpg" alt="Selfie en una tienda de cómics" loading="lazy"></button>
+        <button class="foto" type="button" data-pie="Paz y anime"><img src="img/foto3.jpg" alt="Selfie haciendo el signo de paz junto a pósters de anime" loading="lazy"></button>
+        <button class="foto" type="button" data-pie="¡Tú puedes!"><img src="img/foto4.jpg" alt="Exposición sobre el autismo" loading="lazy"></button>
+        <button class="foto" type="button" data-pie="Rescate arácnido"><img src="img/foto5.jpg" alt="Cargada en brazos con traje de cosplay" loading="lazy"></button>
+        <button class="foto" type="button" data-pie="Identidad secreta"><img src="img/foto6.jpg" alt="Con antifaz comiendo papitas" loading="lazy"></button>
+      </div>
+    </section>
+
+    <!-- 3. PASTEL -->
+    <section id="pastel">
+      <h2>Misión final: sopla las velas</h2>
+      <p class="sub" id="estado-velas" aria-live="polite">Pide un deseo y toca el pastel</p>
+      <button id="torta" class="torta" type="button" aria-label="Soplar las velas">
+        <span class="velas">
+          <span class="vela"><i></i></span><span class="vela"><i></i></span><span class="vela"><i></i></span><span class="vela"><i></i></span><span class="vela"><i></i></span>
+        </span>
+        <span class="piso piso-1"></span>
+        <span class="piso piso-2"><span class="cara">◕ ‿ ◕</span></span>
+        <span class="plato"></span>
+      </button>
+      <button id="btn-encender" class="boton secundario" type="button" hidden>Encender otra vez</button>
+
+      <!-- BUZÓN DE DESEOS -->
+      <div class="buzon">
+        <h2>Buzón de deseos</h2>
+        <form id="form-deseo">
+          <label for="autor">Tu nombre</label>
+          <input id="autor" maxlength="40" placeholder="Ej: tu amigue fav" autocomplete="off">
+          <label for="mensaje">Tu mensaje</label>
+          <textarea id="mensaje" maxlength="300" rows="3" required placeholder="Que cumplas muchos más..."></textarea>
+          <button class="boton" type="submit">Enviar deseo ✉</button>
+          <p id="aviso" role="status"></p>
+        </form>
+        <ul id="lista-deseos"></ul>
+        <p id="vacio" class="sub">Aún no hay deseos. ¡Estrena el buzón!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Hecho con cariño (y mucho friki) ♥</footer>
+
+  <!-- VISTA AMPLIADA -->
+  <dialog id="visor" aria-label="Foto ampliada">
+    <button class="cerrar" type="button" aria-label="Cerrar">✕</button>
+    <button class="nav ant" type="button" aria-label="Anterior">‹</button>
+    <figure><img id="visor-img" src="" alt=""><figcaption id="visor-pie"></figcaption></figure>
+    <button class="nav sig" type="button" aria-label="Siguiente">›</button>
+  </dialog>
+
+  <script src="js/confeti.js"></script>
+  <script src="js/galeria.js"></script>
+  <script src="js/pastel.js"></script>
+  <script src="js/buzon.js"></script>
+</body>
+</html>
